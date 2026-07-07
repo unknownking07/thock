@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://api.coingecko.com" crossorigin>
+<link rel="preconnect" href="https://coin-images.coingecko.com">
+<title>Thock — The Board · a keyboard of the crypto market</title>
+<meta name="description" content="Every key a coin, sized by weight. Pick your switch — the board clacks like it.">
+<meta property="og:title" content="Thock — The Board">
+<meta property="og:description" content="A mechanical keyboard of the crypto market. Every key a coin, sized by weight — pick your switch (MX Blue, Topre, Model M…) and the board clacks like it. Type on it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thock.pages.dev/">
+<meta property="og:image" content="https://thock.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thock — The Board">
+<meta name="twitter:description" content="A mechanical keyboard of the crypto market. Pick your switch — every press sounds like it.">
+<meta name="twitter:image" content="https://thock.pages.dev/og.jpg">
+<meta name="theme-color" content="#1c1b17">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link id="favicon" rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="6" width="56" height="52" rx="14" fill="%231c1b17"/><rect x="10" y="10" width="44" height="40" rx="10" fill="%23f2efe8"/><text x="32" y="39" font-family="Menlo,monospace" font-size="24" font-weight="bold" text-anchor="middle" fill="%231c1b17">T</text></svg>'>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-switch="keychron" data-view="board" data-finish="matte" data-backlight="off">
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="shell">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo-key"><span class="logo-cap">T</span></span>
+      <span class="brand-name">Thock</span>
+    </div>
+    <nav class="cats" id="cats" aria-label="Market categories"></nav>
+    <div class="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="status-open">24/7 OPEN</span>
+      <span class="sep">|</span>
+      <span id="clock" class="mono">--:--:--</span>&nbsp;UTC
+      <span class="sep">|</span>
+      <span id="board-stat" class="mono board-stat">Σ —</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="masthead">
+      <div class="masthead-copy">
+        <h1>The Board</h1>
+        <p class="tagline">A keyboard of the crypto market — every key a coin, sized by weight.
+        Hover to read the move (<b class="up-word">sage up</b>, <b class="down-word">rose down</b>), press a key for
+        the full story. The small letter in a key's corner is its hotkey — type it on your
+        physical keyboard. Pick your board below; every press sounds like it.</p>
+      </div>
+      <div class="controls">
+        <div class="switch-picker" id="switch-picker" role="radiogroup" aria-label="Choose your keyboard">
+          <span class="picker-label">BOARD</span>
+          <!-- mini keycaps injected -->
+        </div>
+        <div class="side-controls">
+          <div class="ctl">
+            <button class="icon-btn" id="find-btn" title="Find a coin (⌘K)">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">FIND</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="cw-btn" title="Keycap colorway">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.8a6.2 6.2 0 100 12.4c1 0 1.4-.6 1.4-1.3 0-.6-.4-1-.4-1.6 0-.8.6-1.3 1.5-1.3h1.3c1.3 0 2.4-1 2.4-2.3C14.2 4.1 11.4 1.8 8 1.8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.2" cy="6" r="1" fill="currentColor"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><circle cx="10.8" cy="6" r="1" fill="currentColor"/></svg>
+            </button>
+            <span class="ctl-lab">COLOR</span>
+          </div>
+          <div class="ctl">
+            <div class="vol-row">
+              <input type="range" class="vol" id="vol" min="0" max="100" value="55" aria-label="Volume" title="Volume">
+              <button class="icon-btn" id="mute-btn" aria-label="Toggle sound" title="Sound on/off"></button>
+            </div>
+            <span class="ctl-lab">SOUND</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="glass-btn" aria-pressed="false" title="Liquid glass finish">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.6S3.6 7 3.6 10.1a4.4 4.4 0 008.8 0C12.4 7 8 1.6 8 1.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.1 9.8a2 2 0 001.2 2.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">FINISH</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="light-btn" title="Backlight: off">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 00-2.6 8.2c.4.3.6.7.6 1.1v.7h4v-.7c0-.4.2-.8.6-1.1A4.5 4.5 0 008 1.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 13.6h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">GLOW</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="ambient-btn" aria-pressed="false" title="Ambient market sound">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8h1.6l1.2-3.4 2 6.2 1.6-5 1.2 2.2H13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="ctl-lab">AMBIENT</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="priv-btn" aria-pressed="false" title="Hide dollar amounts">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4a6.6 6.6 0 01-3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 2.5l11 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">HIDE $</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="share-board-btn" title="Share this board as an image">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 10V2m0 0L5.2 4.8M8 2l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8v5.2h10V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">SHARE</span>
+          </div>
+          <div class="ctl">
+            <button class="icon-btn" id="edit-btn" hidden aria-pressed="false" title="Edit this board">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10.6 2.4l3 3L5.4 13.6l-3.6.6.6-3.6zM9.2 3.8l3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            </button>
+            <span class="ctl-lab">EDIT</span>
+          </div>
+          <div class="ctl">
+            <div class="view-toggle" role="tablist" aria-label="View">
+              <button class="icon-btn view-btn active" data-view="board" role="tab" aria-selected="true" title="Board view">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
+              </button>
+              <button class="icon-btn view-btn" data-view="list" role="tab" aria-selected="false" title="List view">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="1" y="2" width="14" height="2.4" rx="1.2" fill="currentColor"/><rect x="1" y="6.8" width="14" height="2.4" rx="1.2" fill="currentColor"/><rect x="1" y="11.6" width="14" height="2.4" rx="1.2" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <span class="ctl-lab">VIEW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="board" class="board" aria-label="Market keyboard"></section>
+
+    <section id="list" class="list" hidden aria-label="Market table"></section>
+
+    <footer class="foot">
+      <span id="data-note" class="mono">loading market…</span>
+      <span class="mono foot-right">DATA · COINGECKO &nbsp;·&nbsp; SOUNDS · <a href="https://github.com/tplai/kbsim" target="_blank" rel="noopener">KBSIM</a> (MIT) &nbsp;·&nbsp; NOT ADVICE, IT'S A KEYBOARD</span>
+    </footer>
+  </main>
+
+</div>
+
+<div id="tooltip" class="tooltip" hidden></div>
+
+<div id="panel-backdrop" class="panel-backdrop" hidden></div>
+<aside id="panel" class="panel" hidden aria-label="Coin detail"></aside>
+
+<div id="dlg-backdrop" class="dlg-backdrop" hidden></div>
+<div id="find-dlg" class="dlg" hidden role="dialog" aria-label="Find a coin">
+  <div class="dlg-title">FIND A COIN</div>
+  <input id="find-q" class="dlg-input mono" placeholder="Search any coin — name or ticker…" autocomplete="off" spellcheck="false">
+  <div id="find-results" class="coin-results mono"></div>
+</div>
+<div id="colorway" class="palette" hidden></div>
+<div id="coin-dlg" class="dlg" hidden role="dialog" aria-label="Add a key">
+  <div class="dlg-title">ADD A KEY</div>
+  <input id="coin-q" class="dlg-input mono" placeholder="Search any coin — name or ticker…" autocomplete="off" spellcheck="false">
+  <div id="coin-results" class="coin-results mono"></div>
+</div>
+<div id="board-dlg" class="dlg" hidden role="dialog" aria-label="Board settings">
+  <div class="dlg-title" id="board-dlg-title">NEW BOARD</div>
+  <input id="board-name" class="dlg-input mono" maxlength="28" placeholder="Name it anything — yours." autocomplete="off" spellcheck="false">
+  <div class="dlg-row">
+    <button id="board-share" class="dlg-btn mono" hidden title="Copy a link that recreates this board">COPY LINK 🔗</button>
+    <button id="board-save" class="dlg-btn primary mono">SAVE</button>
+    <button id="board-delete" class="dlg-btn danger mono" hidden>DELETE BOARD</button>
+  </div>
+  <div id="board-share-note" class="share-note mono"></div>
+</div>
+<div id="palette" class="palette" hidden></div>
+
+<div id="tt-dlg" class="dlg tt-dlg" hidden role="dialog" aria-label="Daily typing test and market quiz">
+  <div class="share-head">
+    <span class="dlg-title" id="tt-title">THE DAILY</span>
+    <div class="ne-os mono" role="radiogroup" aria-label="Mode">
+      <button id="tt-mode-type" class="ne-osbtn active">TYPE</button>
+      <button id="tt-mode-quiz" class="ne-osbtn">QUIZ</button>
+    </div>
+    <button class="p-close" id="tt-close" aria-label="Close">✕</button>
+  </div>
+  <div id="tt-arena" class="tt-arena"></div>
+  <div class="ne-case tt-case"><div id="tt-kb" class="ne-kb" aria-hidden="true"></div></div>
+  <div class="tt-foot mono"><span id="tt-streak"></span><span id="tt-cal" class="tt-cal" title="your last 3 weeks"></span><span id="tt-board"></span></div>
+</div>
+
+<div id="share-dlg" class="dlg share-dlg" hidden role="dialog" aria-label="Share card">
+  <div class="share-head">
+    <span class="dlg-title" id="share-title">SHARE CARD</span>
+    <button class="p-close" id="share-close" aria-label="Close">✕</button>
+  </div>
+  <img id="share-img" class="share-img" alt="Share card preview">
+  <div class="share-set-row mono" id="share-set-row" hidden>
+    <span>YOUR BOARD</span>
+    <select id="share-sw" class="ne-sel mono" aria-label="Keyboard for the card"></select>
+    <select id="share-set" class="ne-sel mono" aria-label="Keycap style for the card"></select>
+  </div>
+  <div class="dlg-row share-row">
+    <span id="share-note" class="share-note mono" role="status"></span>
+    <button id="share-dl" class="dlg-btn mono">DOWNLOAD</button>
+    <button id="share-copy" class="dlg-btn primary mono">COPY PNG</button>
+  </div>
+</div>
+
+<div id="note-ed" class="note-ed" hidden role="dialog" aria-label="Coin note">
+  <div class="ne-head">
+    <span class="ne-title mono" id="ne-title">NOTE</span>
+    <div class="ne-os mono" role="radiogroup" aria-label="Keyboard layout">
+      <select id="ne-set" class="ne-sel mono" aria-label="Keycap set" title="Keycap set"></select>
+      <button id="ne-mac" class="ne-osbtn">⌘ MAC</button>
+      <button id="ne-win" class="ne-osbtn">⊞ WIN</button>
+    </div>
+    <button class="p-close" id="ne-close" aria-label="Close">✕</button>
+  </div>
+  <textarea id="ne-text" class="ne-text mono" rows="3" spellcheck="false"
+    placeholder="e.g. bought at $1 — selling at $1.50. type it out, feel the keys…"></textarea>
+  <div class="ne-case" id="ne-case"><div id="ne-kb" class="ne-kb" aria-hidden="true"></div></div>
+  <div class="ne-foot mono"><span>AUTOSAVED · ENTER = DONE · SHIFT+ENTER = NEW LINE</span><span id="ne-board"></span></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

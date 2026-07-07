@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thock",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "python3 -m http.server ${PORT:-4507} --bind 127.0.0.1"],
+      "port": 4507,
+      "autoPort": true
+    }
+  ]
+}

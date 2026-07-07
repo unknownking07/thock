@@ -1,0 +1,10 @@
+# Cloudflare Wrangler local state (contains account id / email — never commit)
+.wrangler/
+
+# deploy copy of the site (derived from the source root)
+dist/
+
+# os / editor cruft
+.DS_Store
+*.log
+node_modules/

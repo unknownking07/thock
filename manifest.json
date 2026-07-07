@@ -1,0 +1,16 @@
+{
+  "name": "Thock — The Board",
+  "short_name": "Thock",
+  "description": "The crypto market as a mechanical keyboard. Every key a coin, sized by weight.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efece3",
+  "theme_color": "#1c1b17",
+  "orientation": "any",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
